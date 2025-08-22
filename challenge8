@@ -1,0 +1,44 @@
+// Reverse Words in a String - Two Approaches
+
+function reverseWordsBuiltIn(s) {
+  return s.trim().split(/\s+/).reverse().join(" ");
+}
+
+//Solution 2: Manual Approach (No split/reverse/join)
+function reverseWordsManual(s) {
+  let result = "";
+  let word = "";
+
+  // Traverse string backwards
+  for (let i = s.length - 1; i >= 0; i--) {
+    if (s[i] !== " ") {
+      word = s[i] + word; // build word
+    } else if (word.length > 0) {
+      result += (result.length > 0 ? " " : "") + word;
+      word = "";
+    }
+  }
+
+  // Add the last word if exists
+  if (word.length > 0) {
+    result += (result.length > 0 ? " " : "") + word;
+  }
+
+  return result;
+}
+
+// Test Cases
+let inputs = [
+  "the sky is blue",
+  "  hello world  ",
+  "a good   example",
+  "    ",
+  "word"
+];
+
+for (let str of inputs) {
+  console.log(`Input: "${str}"`);
+  console.log("Built-in :", reverseWordsBuiltIn(str));
+  console.log("Manual   :", reverseWordsManual(str));
+  console.log("------");
+}
